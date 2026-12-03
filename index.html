@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conjugation Trainer</title>
+<meta name="description" content="CS 4720 final project: a flashcard drill for Japanese verb conjugations on Android.">
+<style>
+  :root {
+    --bg: #fbfbfd; --surface: #ffffff; --text: #1b1c22; --muted: #5d6070; --line: #e3e4ea;
+    --accent: #3d4fb8; --accent-soft: #e8ebfb; --tag: #8a3b26; --tag-soft: #fbe9e3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121318; --surface: #1b1d24; --text: #e4e5ec; --muted: #a0a3b3; --line: #2c2f3a;
+      --accent: #b4c0ff; --accent-soft: #262c4d; --tag: #ffb59f; --tag-soft: #4a2418;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 16px 80px; }
+  a { color: var(--accent); }
+  h1 { font-size: 2.2rem; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 1.35rem; margin: 56px 0 16px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 1.05rem; margin: 0; }
+  .lede { color: var(--muted); font-size: 1.1rem; margin: 0 0 20px; }
+  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .logo {
+    width: 52px; height: 52px; border-radius: 14px; background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center; font-size: 28px; font-weight: 700;
+  }
+  .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 8px; }
+  .btn {
+    display: inline-block; padding: 10px 18px; border-radius: 999px; text-decoration: none; font-weight: 600;
+    border: 1px solid var(--accent); color: var(--accent);
+  }
+  .btn.primary { background: var(--accent); color: var(--bg); }
+  .small { color: var(--muted); font-size: .9rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--muted); font-size: .95rem; }
+  .shots { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; }
+  .shots figure { margin: 0; flex: 0 0 auto; scroll-snap-align: start; }
+  .shots img { height: 420px; border-radius: 14px; border: 1px solid var(--line); display: block; }
+  .shots figcaption { font-size: .85rem; color: var(--muted); margin-top: 6px; }
+  .wide img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
+  .post { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin: 0 0 16px; }
+  .post header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 8px; }
+  .date { font-size: .85rem; font-weight: 600; color: var(--tag); background: var(--tag-soft); padding: 2px 10px; border-radius: 999px; }
+  .post p { margin: 8px 0; }
+  .post ul { margin: 8px 0; padding-left: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
+  .grid img { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  td ul { margin: 0; padding-left: 20px; }
+  td li + li { margin-top: 4px; }
+  @media (max-width: 600px) {
+    main { padding-top: 32px; }
+    h1 { font-size: 1.8rem; }
+    .shots img { height: 340px; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<div class="brand"><div class="logo" aria-hidden="true">活</div><div class="small">CS 4720 · Fall 2026 · Final project</div></div>
+<h1>Conjugation Trainer</h1>
+<p class="lede">A flashcard drill for Japanese verb conjugations. Pick verb groups and forms, conjugate in your head
+(or out loud), reveal the answer, and mark yourself right or wrong. Progress syncs to Firestore and feeds a
+leaderboard of all learners.</p>
+<div class="meta">
+  <span><strong>Team:</strong> Solo project, Sal</span>
+  <span><strong>Platform:</strong> Android 8.0+ (Kotlin, Jetpack Compose, Firebase)</span>
+</div>
+<div class="buttons">
+  <a class="btn primary" href="conjugation-trainer.apk" download>Download the APK</a>
+  <a class="btn" href="https://docs.google.com/presentation/d/1u7V4CFNFsRyyBaAPbVPrP2vQC-yKJPnfjORAiz1vPfU/view">Pitch slides</a>
+</div>
+<p class="small">To install: open the APK on an Android phone and allow installing from this source when asked.</p>
+
+<h2>Final screenshots</h2>
+<div class="shots">
+  <figure><img src="img/screens/01-login.png" alt="Login screen" loading="lazy"><figcaption>Sign in</figcaption></figure>
+  <figure><img src="img/screens/02-register.png" alt="Registration screen" loading="lazy"><figcaption>Create account</figcaption></figure>
+  <figure><img src="img/screens/03-setup.png" alt="Practice setup with verb group and form chips" loading="lazy"><figcaption>Practice setup</figcaption></figure>
+  <figure><img src="img/screens/04-card.png" alt="Flashcard front: conjugate 取る to passive" loading="lazy"><figcaption>Card front</figcaption></figure>
+  <figure><img src="img/screens/05-revealed.png" alt="Revealed answer 取られる with rule hint and Tatoeba example" loading="lazy"><figcaption>Answer, rule and example</figcaption></figure>
+  <figure><img src="img/screens/06-stats.png" alt="My stats with accuracy by group and form" loading="lazy"><figcaption>My stats</figcaption></figure>
+  <figure><img src="img/screens/07-leaderboard.png" alt="Leaderboard ranked by total reviews" loading="lazy"><figcaption>Leaderboard</figcaption></figure>
+  <figure><img src="img/screens/08-profile.png" alt="Another learner's read-only profile" loading="lazy"><figcaption>Learner profile</figcaption></figure>
+  <figure><img src="img/screens/09-settings.png" alt="Settings: readings, meanings, theme" loading="lazy"><figcaption>Settings</figcaption></figure>
+</div>
+<p class="small">Scroll sideways for more. Landscape gets its own two-pane layout:</p>
+<div class="wide"><img src="img/screens/10-landscape.png" alt="Practice session in landscape: card on the left, example and grading buttons on the right" loading="lazy"></div>
+
+<h2>What it does</h2>
+<table>
+  <tr><th>Required</th><td><ul>
+    <li>Email/password sign-in with Firebase Auth</li>
+    <li>8 screens, each with a real interaction</li>
+    <li>State survives rotation, calls and backgrounding</li>
+    <li>Reviews and stats stored in Cloud Firestore behind real security rules</li>
+    <li>Interaction with other users’ data: the leaderboard ranks every learner by total reviews and updates live
+      from Firestore as other people practice. Tap a learner to open their profile, with their accuracy and
+      streak, plus their accuracy by verb group and by form, to compare with your own. Other learners’
+      profiles are read-only: the security rules let only the owner change their own.</li>
+  </ul></td></tr>
+  <tr><th>Optional features</th><td><ul>
+    <li>Microphone “Say it”: 25 XP</li>
+    <li>Shake to undo: 20 XP</li>
+    <li>Tatoeba example sentences API: 20 XP</li>
+    <li>3 DataStore settings: 15 XP</li>
+    <li>Ambient-light dark mode: 15 XP</li>
+    <li>Share stats: 15 XP</li>
+  </ul></td></tr>
+  <tr><th>Data</th><td>85 verbs × 6 forms</td></tr>
+</table>
+
+<h2>Updates</h2>
+
+<article class="post">
+  <header><span class="date">Nov 24</span><h3>Show &amp; Tell 2: live on the real Firebase project</h3></header>
+  <p>I demoed the app on the Android emulator, running against a real Firebase project with
+  production security rules (no test mode): registering, practicing and seeing real stats from Firestore.</p>
+  <p>I also tested it separately on my own phone (Galaxy S9+, Android 10), including shake to undo,
+  the ambient-light theme and “Say it” speech recognition.</p>
+</article>
+
+<article class="post">
+  <header><span class="date">Nov 10</span><h3>Show &amp; Tell 1: wireframes and data plan</h3></header>
+  <p>Presented wireframes for every screen, the Firestore data plan (a public profile for the leaderboard and a
+  private review history for each user), security rules for each, and milestones to Demo Day.</p>
+  <div class="grid">
+    <a href="img/wireframes/01-login.png"><img src="img/wireframes/01-login.png" alt="Wireframe: login" loading="lazy"></a>
+    <a href="img/wireframes/02-registration.png"><img src="img/wireframes/02-registration.png" alt="Wireframe: registration" loading="lazy"></a>
+    <a href="img/wireframes/03-practice-setup.png"><img src="img/wireframes/03-practice-setup.png" alt="Wireframe: practice setup" loading="lazy"></a>
+    <a href="img/wireframes/04-practice-session.png"><img src="img/wireframes/04-practice-session.png" alt="Wireframe: practice session" loading="lazy"></a>
+    <a href="img/wireframes/05-my-stats.png"><img src="img/wireframes/05-my-stats.png" alt="Wireframe: my stats" loading="lazy"></a>
+    <a href="img/wireframes/06-leaderboard.png"><img src="img/wireframes/06-leaderboard.png" alt="Wireframe: leaderboard" loading="lazy"></a>
+    <a href="img/wireframes/07-learner-profile.png"><img src="img/wireframes/07-learner-profile.png" alt="Wireframe: learner profile" loading="lazy"></a>
+    <a href="img/wireframes/08-settings.png"><img src="img/wireframes/08-settings.png" alt="Wireframe: settings" loading="lazy"></a>
+    <a href="img/wireframes/09-user-flow.png"><img src="img/wireframes/09-user-flow.png" alt="User flow diagram" loading="lazy"></a>
+  </div>
+</article>
+
+<article class="post" id="pitch">
+  <header><span class="date">Oct 27</span><h3>The pitch</h3></header>
+  <p>Pitched a flashcard app for practicing Japanese verb conjugations. You get a verb and a form to put it in
+  (like the て-form of 書く), answer in your head or out loud, then flip the card to see the answer, the rule
+  and an example sentence. Results are saved to Firebase and show up on a leaderboard.</p>
+  <p><a href="https://docs.google.com/presentation/d/1u7V4CFNFsRyyBaAPbVPrP2vQC-yKJPnfjORAiz1vPfU/view">Pitch slides</a></p>
+</article>
+
+<h2>Team and who did what</h2>
+<p>This was a solo project, so I worked on every part of it myself, with help from the AI tools below.</p>
+<p><strong>AI usage:</strong> Built with Claude (Claude Code), plus a little help from ChatGPT with the initial project
+setup. Claude helped plan the app and draw wireframes, wrote most of the code, the Firestore rules tests and the
+verb-data scripts, and set up release signing.</p>
+<p>I chose the idea and features, made the UI and scope decisions, tested on my phone and found bugs, and
+hand-checked all 502 verb conjugations.</p>
+
+<p class="small">Example sentences from <a href="https://tatoeba.org">Tatoeba</a> (CC BY 2.0 FR). Verb classes checked
+against <a href="https://www.edrdg.org/jmdict/j_jmdict.html">JMdict</a> (CC BY-SA 4.0).</p>
+
+</main>
+</body>
+</html>
